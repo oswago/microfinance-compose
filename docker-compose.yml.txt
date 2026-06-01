@@ -38,7 +38,7 @@ services:
       retries: 5
 
   backend:
-    build: .
+    image: oswago/microfinance-backend:latest  # ✅ Pulls from Docker Hub
     container_name: microfinance-backend
     environment:
       SPRING_PROFILES_ACTIVE: docker
@@ -61,8 +61,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build: ../microfinance-frontend  # Adjust path to your Vue frontend
-    image: microfinance-frontend:latest
+    image: oswago/microfinance-frontend:latest  # ✅ Pulls from Docker Hub
     container_name: microfinance-frontend
     ports:
       - "8081:80"
